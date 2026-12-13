@@ -1,0 +1,691 @@
+$date
+	Sun Dec 13 21:41:14 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module Booth_tb $end
+$var wire 1 ! sftQ $end
+$var wire 1 " sftA $end
+$var wire 1 # qm1 $end
+$var wire 1 $ q0 $end
+$var wire 1 % ldcnt $end
+$var wire 1 & ldQ $end
+$var wire 1 ' ldM $end
+$var wire 1 ( ldA $end
+$var wire 1 ) eqz $end
+$var wire 1 * done $end
+$var wire 1 + decr $end
+$var wire 1 , clrff $end
+$var wire 1 - clrQ $end
+$var wire 1 . clrA $end
+$var wire 1 / addsub $end
+$var reg 1 0 clk $end
+$var reg 16 1 data_in [15:0] $end
+$var reg 1 2 start $end
+$scope module ctr $end
+$var wire 1 0 clk $end
+$var wire 1 2 start $end
+$var wire 1 # qm1 $end
+$var wire 1 $ q0 $end
+$var wire 1 ) eqz $end
+$var parameter 3 3 S0 $end
+$var parameter 3 4 S1 $end
+$var parameter 3 5 S2 $end
+$var parameter 3 6 S3 $end
+$var parameter 3 7 S4 $end
+$var parameter 3 8 S5 $end
+$var parameter 3 9 S6 $end
+$var reg 1 / addsub $end
+$var reg 1 . clrA $end
+$var reg 1 - clrQ $end
+$var reg 1 , clrff $end
+$var reg 1 + decr $end
+$var reg 1 * done $end
+$var reg 1 ( ldA $end
+$var reg 1 ' ldM $end
+$var reg 1 & ldQ $end
+$var reg 1 % ldcnt $end
+$var reg 1 " sftA $end
+$var reg 1 ! sftQ $end
+$var reg 3 : state [2:0] $end
+$upscope $end
+$scope module dp $end
+$var wire 1 / addsub $end
+$var wire 1 0 clk $end
+$var wire 1 . clrA $end
+$var wire 1 - clrQ $end
+$var wire 1 , clrff $end
+$var wire 16 ; data_in [15:0] $end
+$var wire 1 + decr $end
+$var wire 1 ( ldA $end
+$var wire 1 ' ldM $end
+$var wire 1 & ldQ $end
+$var wire 1 % ldcnt $end
+$var wire 1 " sftA $end
+$var wire 1 ! sftQ $end
+$var wire 1 # qm1 $end
+$var wire 1 $ q0 $end
+$var wire 1 ) eqz $end
+$var wire 5 < count [4:0] $end
+$var wire 16 = Z [15:0] $end
+$var wire 16 > Q [15:0] $end
+$var wire 16 ? M [15:0] $end
+$var wire 16 @ A [15:0] $end
+$scope module ALU1 $end
+$var wire 1 / addsub $end
+$var wire 16 A in2 [15:0] $end
+$var wire 16 B in1 [15:0] $end
+$var reg 16 C out [15:0] $end
+$upscope $end
+$scope module AR $end
+$var wire 1 0 clk $end
+$var wire 1 . clr $end
+$var wire 16 D data_in [15:0] $end
+$var wire 1 ( ld $end
+$var wire 1 E s_in $end
+$var wire 1 " sft $end
+$var reg 16 F data_out [15:0] $end
+$upscope $end
+$scope module CN $end
+$var wire 1 0 clk $end
+$var wire 1 + decr $end
+$var wire 1 % ldcnt $end
+$var reg 5 G data_out [4:0] $end
+$upscope $end
+$scope module MR $end
+$var wire 1 0 clk $end
+$var wire 16 H data_in [15:0] $end
+$var wire 1 ' load $end
+$var reg 16 I data_out [15:0] $end
+$upscope $end
+$scope module QM1 $end
+$var wire 1 0 clk $end
+$var wire 1 , clr $end
+$var wire 1 J d $end
+$var wire 1 ! en $end
+$var reg 1 # q $end
+$upscope $end
+$scope module QR $end
+$var wire 1 0 clk $end
+$var wire 1 - clr $end
+$var wire 16 K data_in [15:0] $end
+$var wire 1 & ld $end
+$var wire 1 L s_in $end
+$var wire 1 ! sft $end
+$var reg 16 M data_out [15:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b110 9
+b101 8
+b100 7
+b11 6
+b10 5
+b1 4
+b0 3
+$end
+#0
+$dumpvars
+bx M
+xL
+bx K
+xJ
+bx I
+bx H
+bx G
+bx F
+xE
+bx D
+bx C
+bx B
+bx A
+bx @
+bx ?
+bx >
+bx =
+bx <
+bx ;
+bx :
+x2
+bx 1
+00
+x/
+x.
+x-
+x,
+x+
+x*
+x)
+x(
+x'
+x&
+x%
+x$
+x#
+x"
+x!
+$end
+#3
+12
+#5
+0*
+0%
+0+
+0/
+0!
+0"
+0,
+0-
+0.
+0'
+0&
+0(
+b0 :
+10
+#10
+00
+#15
+1%
+1,
+1.
+1'
+b1 :
+10
+#17
+b1111111110000101 1
+b1111111110000101 ;
+b1111111110000101 H
+b1111111110000101 K
+#20
+00
+#25
+0L
+0E
+b1111011 =
+b1111011 C
+b1111011 D
+1&
+0%
+0,
+0.
+0'
+b0 @
+b0 B
+b0 F
+0#
+b1111111110000101 ?
+b1111111110000101 A
+b1111111110000101 I
+0)
+b10000 <
+b10000 G
+b10 :
+10
+#27
+b111001000 1
+b111001000 ;
+b111001000 H
+b111001000 K
+#30
+00
+#35
+0J
+0$
+b111001000 >
+b111001000 M
+10
+#37
+1+
+1!
+1"
+0&
+b101 :
+#40
+00
+#45
+b11100100 >
+b11100100 M
+b1111 <
+b1111 G
+10
+#50
+00
+#55
+b1110 <
+b1110 G
+b1110010 >
+b1110010 M
+10
+#60
+00
+#65
+1J
+1$
+b111001 >
+b111001 M
+b1101 <
+b1101 G
+10
+#67
+1(
+0+
+0!
+0"
+b100 :
+#70
+00
+#75
+1L
+b11110110 =
+b11110110 C
+b11110110 D
+1+
+1!
+1"
+0(
+b1111011 @
+b1111011 B
+b1111011 F
+b101 :
+10
+#80
+00
+#85
+b10111000 =
+b10111000 C
+b10111000 D
+0J
+0$
+b111101 @
+b111101 B
+b111101 F
+b1000000000011100 >
+b1000000000011100 M
+1#
+b1100 <
+b1100 G
+10
+#87
+b1111111111000010 =
+b1111111111000010 C
+b1111111111000010 D
+1(
+1/
+0+
+0!
+0"
+b11 :
+#90
+00
+#95
+0L
+1E
+b111101 =
+b111101 C
+b111101 D
+1+
+1!
+1"
+0/
+0(
+b1111111111000010 @
+b1111111111000010 B
+b1111111111000010 F
+b101 :
+10
+#100
+00
+#105
+1L
+b1011100 =
+b1011100 C
+b1011100 D
+b1111111111100001 @
+b1111111111100001 B
+b1111111111100001 F
+b100000000001110 >
+b100000000001110 M
+0#
+b1011 <
+b1011 G
+10
+#110
+00
+#115
+1J
+1$
+0L
+b1101011 =
+b1101011 C
+b1101011 D
+b1010 <
+b1010 G
+b1010000000000111 >
+b1010000000000111 M
+b1111111111110000 @
+b1111111111110000 B
+b1111111111110000 F
+10
+#117
+1(
+0+
+0!
+0"
+b100 :
+#120
+00
+#125
+1L
+0E
+b11100110 =
+b11100110 C
+b11100110 D
+1+
+1!
+1"
+0(
+b1101011 @
+b1101011 B
+b1101011 F
+b101 :
+10
+#130
+00
+#135
+b10110000 =
+b10110000 C
+b10110000 D
+b1001 <
+b1001 G
+1#
+b1101000000000011 >
+b1101000000000011 M
+b110101 @
+b110101 B
+b110101 F
+10
+#140
+00
+#145
+0L
+b10010101 =
+b10010101 C
+b10010101 D
+b11010 @
+b11010 B
+b11010 F
+b1110100000000001 >
+b1110100000000001 M
+b1000 <
+b1000 G
+10
+#150
+00
+#155
+0J
+0$
+1L
+b10001000 =
+b10001000 C
+b10001000 D
+b111 <
+b111 G
+b111010000000000 >
+b111010000000000 M
+b1101 @
+b1101 B
+b1101 F
+10
+#157
+b1111111110010010 =
+b1111111110010010 C
+b1111111110010010 D
+1(
+1/
+0+
+0!
+0"
+b11 :
+#160
+00
+#165
+0L
+1E
+b1101 =
+b1101 C
+b1101 D
+1+
+1!
+1"
+0/
+0(
+b1111111110010010 @
+b1111111110010010 B
+b1111111110010010 F
+b101 :
+10
+#170
+00
+#175
+1L
+b1000100 =
+b1000100 C
+b1000100 D
+b110 <
+b110 G
+0#
+b11101000000000 >
+b11101000000000 M
+b1111111111001001 @
+b1111111111001001 B
+b1111111111001001 F
+10
+#180
+00
+#185
+0L
+b1011111 =
+b1011111 C
+b1011111 D
+b1111111111100100 @
+b1111111111100100 B
+b1111111111100100 F
+b1001110100000000 >
+b1001110100000000 M
+b101 <
+b101 G
+10
+#190
+00
+#195
+b1101101 =
+b1101101 C
+b1101101 D
+b100 <
+b100 G
+b100111010000000 >
+b100111010000000 M
+b1111111111110010 @
+b1111111111110010 B
+b1111111111110010 F
+10
+#200
+00
+#205
+1L
+b1110100 =
+b1110100 C
+b1110100 D
+b1111111111111001 @
+b1111111111111001 B
+b1111111111111001 F
+b10011101000000 >
+b10011101000000 M
+b11 <
+b11 G
+10
+#210
+00
+#215
+0L
+b1110111 =
+b1110111 C
+b1110111 D
+b10 <
+b10 G
+b1001001110100000 >
+b1001001110100000 M
+b1111111111111100 @
+b1111111111111100 B
+b1111111111111100 F
+10
+#220
+00
+#225
+b1111001 =
+b1111001 C
+b1111001 D
+b1111111111111110 @
+b1111111111111110 B
+b1111111111111110 F
+b100100111010000 >
+b100100111010000 M
+b1 <
+b1 G
+10
+#230
+00
+#235
+1L
+b1111010 =
+b1111010 C
+b1111010 D
+1)
+b0 <
+b0 G
+b10010011101000 >
+b10010011101000 M
+b1111111111111111 @
+b1111111111111111 B
+b1111111111111111 F
+10
+#237
+1*
+0+
+0!
+0"
+b110 :
+#240
+00
+#245
+10
+#250
+00
+#255
+10
+#260
+00
+#265
+10
+#270
+00
+#275
+10
+#280
+00
+#285
+10
+#290
+00
+#295
+10
+#300
+00
+#305
+10
+#310
+00
+#315
+10
+#320
+00
+#325
+10
+#330
+00
+#335
+10
+#340
+00
+#345
+10
+#350
+00
+#355
+10
+#360
+00
+#365
+10
+#370
+00
+#375
+10
+#380
+00
+#385
+10
+#390
+00
+#395
+10
+#400
+00
+#405
+10
+#410
+00
+#415
+10
+#420
+00
+#425
+10
+#430
+00
+#435
+10
+#440
+00
+#445
+10
+#450
+00
+#455
+10
+#460
+00
+#465
+10
+#470
+00
+#475
+10
+#480
+00
+#485
+10
+#490
+00
+#495
+10
+#500
+00
+#503
