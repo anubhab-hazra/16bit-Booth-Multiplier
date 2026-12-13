@@ -93,14 +93,14 @@ The design is simulated using a Verilog testbench.
 
 | Parameter | Value |
 |---|---:|
-| Multiplicand (M) | -10 |
-| Multiplier (Q) | 13 |
-| Expected Product | -130 |
+| Multiplicand (M) | -123 |
+| Multiplier (Q) | 456 |
+| Expected Product | -56088 |
 
 **Expected Result:**
 
 ```text
--10 × 13 = -130
+-123 × 456 = -56088
 ```
 
 The final 32-bit product is obtained by concatenating the accumulator and multiplier registers:
