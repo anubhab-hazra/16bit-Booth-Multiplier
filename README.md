@@ -1,130 +1,135 @@
-# 16-bit Booth Multiplier | Verilog HDL
+# 16-Bit Booth Multiplier using Verilog HDL
 
 ## Overview
 
-This project implements a **16-bit sequential Booth Multiplier** using Verilog HDL. Booth's multiplication algorithm is used to perform signed binary multiplication efficiently using 2's complement representation.
+This project implements a **16-bit Booth Multiplier** using Verilog HDL. Booth's multiplication algorithm is used to perform signed binary multiplication using an iterative approach involving addition, subtraction, and arithmetic right shifting.
 
-The design follows a modular RTL architecture consisting of a datapath and an FSM-based controller. It performs multiplication through iterative addition, subtraction, and arithmetic right-shift operations.
+The design uses a modular RTL architecture consisting of registers, an ALU, a counter, and a Finite State Machine (FSM) controller.
+
+The multiplier performs 16 iterations to generate a 32-bit product.
 
 ## Key Features
 
-- 16-bit signed multiplication architecture.
-- Booth's Radix-2 multiplication algorithm.
-- Support for positive and negative operands using 2's complement representation.
-- Sequential multiplication using iterative operations.
-- FSM-based control unit.
+- 16-bit Booth multiplication architecture.
+- Supports signed binary multiplication using 2's complement representation.
+- Iterative addition and subtraction using a shared ALU.
+- Arithmetic right shifting of the combined register.
+- FSM-based control architecture.
 - Modular RTL design using Verilog HDL.
 - Simulation and functional verification using a Verilog testbench.
 
 ## Architecture
 
-The design is divided into two major blocks:
+The design consists of four major components:
 
 ### 1. Datapath
 
-The datapath performs the actual arithmetic and shifting operations.
+The datapath contains the following registers and computational units:
 
-It consists of:
+| Component | Description | Width |
+|---|---|---|
+| M | Multiplicand | 16-bit |
+| Q | Multiplier | 16-bit |
+| A | Temporary / Accumulator Register | 16-bit |
+| Q-1 | Additional Flip-Flop | 1-bit |
+| ALU | Performs addition and subtraction | 16-bit |
+| Counter | Tracks multiplication iterations | 5-bit |
 
-| Module | Function |
-|---|---|
-| Shift Register (A) | Stores the accumulator and performs arithmetic right shifting. |
-| Shift Register (Q) | Stores the multiplier and performs right shifting. |
-| PIPO Register (M) | Stores the multiplicand. |
-| D Flip-Flop (QM1) | Stores the previous least significant bit of the multiplier. |
-| ALU | Performs addition and subtraction. |
-| Counter | Tracks the number of multiplication iterations. |
+### 2. Booth Algorithm
 
-### 2. Controller
+The algorithm examines the pair of bits `{Q[0], Q-1}` to determine the required operation.
 
-An FSM-based controller generates the control signals required to coordinate the datapath operations.
+| Q[0] | Q-1 | Operation |
+|:---:|:---:|---|
+| 0 | 0 | No operation |
+| 0 | 1 | A = A + M |
+| 1 | 0 | A = A - M |
+| 1 | 1 | No operation |
 
-The controller consists of seven states:
-
-| State | Operation |
-|---|---|
-| S0 | Idle state; waits for the start signal. |
-| S1 | Loads the multiplicand and initializes the accumulator and counter. |
-| S2 | Loads the multiplier and examines the Booth decision bits. |
-| S3 | Performs addition (A = A + M). |
-| S4 | Performs subtraction (A = A - M). |
-| S5 | Performs arithmetic right shifting and decrements the counter. |
-| S6 | Indicates completion of multiplication. |
-
-## Booth's Algorithm
-
-The algorithm examines two bits: the current least significant bit of the multiplier (Q0) and the previous bit (QM1).
-
-The following operations are performed:
-
-| Q0 QM1 | Operation |
-|---|---|
-| 00 | No addition/subtraction |
-| 01 | A = A + M |
-| 10 | A = A - M |
-| 11 | No addition/subtraction |
-
-After the selected operation, the combined register containing A, Q and QM1 undergoes an arithmetic right shift.
+After the required arithmetic operation, the combined register `{A, Q, Q-1}` undergoes an arithmetic right shift.
 
 This process repeats for 16 iterations.
 
-## RTL Design Flow
+### 3. FSM Controller
 
-The multiplication process follows these steps:
+A Finite State Machine controls the datapath operations through seven states.
 
-1. Assert the start signal.
-2. Load the multiplicand into register M.
-3. Initialize accumulator A to zero.
-4. Load the multiplier into register Q.
-5. Examine Q0 and QM1.
-6. Perform addition, subtraction, or no arithmetic operation.
-7. Perform an arithmetic right shift on the combined registers.
-8. Decrement the iteration counter.
-9. Repeat until all 16 iterations are completed.
-10. Assert the done signal.
+| State | Function |
+|---|---|
+| S0 | Idle state; waits for start signal |
+| S1 | Initializes registers and loads the counter |
+| S2 | Loads multiplier and checks Booth decision bits |
+| S3 | Performs addition (A = A + M) |
+| S4 | Performs subtraction (A = A - M) |
+| S5 | Performs arithmetic right shift and decrements counter |
+| S6 | Indicates completion using the done signal |
+
+### 4. Counter
+
+A 5-bit counter is initialized to 16 and decremented after every iteration.
+
+When the counter reaches zero, the FSM transitions to the completion state.
+
+## RTL Modules
+
+The implementation is divided into the following Verilog modules:
+
+| Module | Function |
+|---|---|
+| `shiftreg` | Register loading, clearing, and shifting |
+| `PIPO` | Parallel-In Parallel-Out register |
+| `dff` | Stores the Q-1 bit |
+| `ALU` | Performs addition and subtraction |
+| `counter` | Tracks the number of iterations |
+| `Booth` | Top-level datapath module |
+| `controller` | FSM-based control unit |
+| `Booth_tb` | Testbench for simulation |
 
 ## Simulation
 
-The design can be simulated using ModelSim, QuestaSim, or Icarus Verilog.
+The design is simulated using a Verilog testbench.
 
 ### Example Test Case
 
-| Operand | Decimal Value |
+| Parameter | Value |
 |---|---:|
 | Multiplicand (M) | -10 |
 | Multiplier (Q) | 13 |
 | Expected Product | -130 |
 
-Expected result in 32-bit 2's complement representation:
+**Expected Result:**
 
 ```text
-11111111111111111111111101111110
+-10 × 13 = -130
 ```
 
-## Technologies Used
+The final 32-bit product is obtained by concatenating the accumulator and multiplier registers:
+
+```verilog
+{A, Q}
+```
+
+## Tools & Technologies
 
 - **HDL:** Verilog
-- **Design Approach:** Modular RTL Design
-- **Multiplication Algorithm:** Booth's Radix-2 Algorithm
-- **Simulation:** ModelSim / QuestaSim
+- **Design Approach:** RTL Design
+- **Architecture:** Booth Multiplication Algorithm
+- **Control Unit:** Finite State Machine (FSM)
 - **Verification:** Verilog Testbench
+- **Simulation:** ModelSim / QuestaSim
 
 ## Learning Outcomes
 
 - Understanding Booth's signed multiplication algorithm.
-- Designing sequential arithmetic circuits using Verilog.
-- Implementing FSM-based control architectures.
-- Developing modular datapath and controller designs.
-- Understanding arithmetic shifting and 2's complement operations.
+- Designing iterative arithmetic datapaths.
+- Implementing addition and subtraction using a shared ALU.
+- Understanding arithmetic right shifting.
+- Designing FSM-based control units.
+- Integrating multiple RTL submodules into a complete digital system.
 
 ## Author
 
 **Anubhab Hazra**
 
-M.Tech – VLSI & Embedded Systems | IIT Patna
-
-B.Tech – Electronics and Communication Engineering | VIT Vellore
-
----
-
-*This project was developed as part of RTL design and digital hardware design practice.*
+M.Tech – VLSI & Embedded Systems  
+Indian Institute of Technology Patna
