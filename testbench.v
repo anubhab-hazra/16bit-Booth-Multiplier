@@ -1,22 +1,22 @@
 module Booth_tb;
-    reg [15:0] data_in;
+    reg [31:0] data_in;
     reg clk,start;
     wire ldA,ldQ,ldM,clrA,clrQ,clrff,sftA,sftQ,addsub,decr,ldcnt,done,q0,qm1,eqz;
 
-    Booth dp(ldA,ldQ,ldM,clrA,clrQ,clrff,sftA,sftQ,addsub,decr,ldcnt,data_in,clk,q0,qm1,eqz);
+    Booth #(32) dp(ldA,ldQ,ldM,clrA,clrQ,clrff,sftA,sftQ,addsub,decr,ldcnt,data_in,clk,q0,qm1,eqz);
     controller ctr(ldA,ldQ,ldM,clrA,clrQ,clrff,sftA,sftQ,addsub,decr,ldcnt,clk, start,done,q0,qm1,eqz);
 
     initial begin
         clk = 1'b0;
         #3 start = 1'b1;
-        #500 $finish;
+        #550 $finish;
     end
 
     always #5 clk = ~clk;
   
     initial begin
-        #17 data_in = -16'd123;
-        #10 data_in = 16'd456;
+        #17 data_in = -32'd2147483648;
+        #10 data_in = 32'd641287969;
     end
 
     initial begin
@@ -25,5 +25,5 @@ module Booth_tb;
         $dumpvars(0,Booth_tb);
     end
 
-    initial begin wait(done); #1 $display("product = %0d", $signed({dp.A,dp.Q})); end
+    initial begin wait(done); #1 $display("product = %0d", $signed({dp.A[31:0], dp.Q})); end
 endmodule
